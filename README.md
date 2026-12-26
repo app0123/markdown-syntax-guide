@@ -1,2 +1,2 @@
 # markdown-syntax-guide
-Markdown 写法速查表与即时预览
+Markdown 寫法速查表與即時預覽。

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown 寫法速查表</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂捲軸樣式 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    /* 預覽區內的基本排版樣式 */
+    .preview-content h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .preview-content h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .preview-content h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .preview-content blockquote {
+      border-left: 4px solid #6366f1;
+      padding-left: 0.75rem;
+      color: #64748b;
+      font-style: italic;
+    }
+    .dark .preview-content blockquote { color: #94a3b8; }
+    .preview-content code {
+      background-color: rgba(99, 102, 241, 0.12);
+      color: #4f46e5;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85em;
+    }
+    .dark .preview-content code {
+      background-color: rgba(129, 140, 248, 0.2);
+      color: #a5b4fc;
+    }
+    .preview-content pre {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85em;
+    }
+    .preview-content pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .preview-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .preview-content th, .preview-content td {
+      border: 1px solid #cbd5e1;
+      padding: 0.35rem 0.5rem;
+      text-align: left;
+    }
+    .dark .preview-content th, .dark .preview-content td {
+      border-color: #475569;
+    }
+    .preview-content th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+    }
+    .dark .preview-content th {
+      background-color: #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+          <i class="fa-brands fa-markdown text-2xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">Markdown 寫法速查表</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">完整語法圖示指南、即時查詢與預覽</p>
+        </div>
+      </div>
+
+      <!-- 搜尋框與主題切換 -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-md justify-end">
+        <div class="relative flex-1 max-w-xs">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜尋語法、名稱或關鍵字..."
+            class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 rounded-xl outline-none transition-all"
+          >
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+        <button id="themeToggle" title="切換深色/淺色模式" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+    <!-- 分類篩選按鈕 -->
+    <div class="flex flex-wrap items-center gap-2 mb-6" id="categoryFilters">
+      <!-- 由 JS 動態產生 -->
+    </div>
+
+    <!-- 結果數量提示 -->
+    <div class="flex items-center justify-between mb-4 text-sm text-slate-500 dark:text-slate-400">
+      <span id="resultCount">顯示全部語法</span>
+      <span class="hidden sm:inline"><i class="fa-regular fa-lightbulb text-amber-500 mr-1"></i>點擊「複製」按鈕即可直接取用 Markdown 語法</span>
+    </div>
+
+    <!-- 語法卡片網格 -->
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 由 JS 動態產生 -->
+    </div>
+
+    <!-- 無搜尋結果提示 -->
+    <div id="emptyState" class="hidden text-center py-20">
+      <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
+        <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+      </div>
+      <h3 class="text-lg font-semibold mb-1">找不到符合的語法</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">請試著換個關鍵字，例如「標題」、「表格」、「圖片」或「程式碼」</p>
+      <button onclick="resetFilters()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition-colors">
+        清除篩選條件
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+    <p>Markdown 寫法速查表 &copy; 2026 &middot; 支援標準 Markdown 與 GitHub Flavored Markdown (GFM)</p>
+  </footer>
+
+  <!-- 複製成功 Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium">
+      <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toastMessage">已複製到剪貼簿！</span>
+    </div>
+  </div>
+
+  <script>
+    // 完整 Markdown 語法資料庫
+    const markdownData = [
+      // --- 基礎語法 ---
+      {
+        id: 'headings',
+        category: '基礎語法',
+        icon: 'fa-solid fa-heading',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '標題 (Headings)',
+        desc: '在文字前面加上 1 到 6 個 # 號與空格，代表 H1 至 H6 標題。',
+        syntax: '# 一級標題 H1\n## 二級標題 H2\n### 三級標題 H3',
+        preview: '<h1>一級標題 H1</h1><h2>二級標題 H2</h2><h3>三級標題 H3</h3>',
+        keywords: 'title header h1 h2 h3 井字'
+      },
+      {
+        id: 'bold',
+        category: '基礎語法',
+        icon: 'fa-solid fa-bold',
+        iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60',
+        title: '粗體 (Bold)',
+        desc: '用兩個星號 ** 或底線 __ 包住文字。',
+        syntax: '**這是粗體文字**\n__這也是粗體__',
+        preview: '<p><strong>這是粗體文字</strong><br><strong>這也是粗體</strong></p>',
+        keywords: 'strong b 加粗'
+      },
+      {
+        id: 'italic',
+        category: '基礎語法',
+        icon: 'fa-solid fa-italic',
+        iconColor: 'text-sky-500 bg-sky-50 dark:bg-sky-950/60',
+        title: '斜體 (Italic)',
+        desc: '用一個星號 * 或底線 _ 包住文字。',
+        syntax: '*這是斜體文字*\n_這也是斜體_',
+        preview: '<p><em>這是斜體文字</em><br><em>這也是斜體</em></p>',
+        keywords: 'em i 傾斜'
+      },
+      {
+        id: 'bold-italic',
+        category: '基礎語法',
+        icon: 'fa-solid fa-text-slash',
+        iconColor: 'text-cyan-500 bg-cyan-50 dark:bg-cyan-950/60',
+        title: '粗斜體 (Bold & Italic)',
+        desc: '用三個星號 *** 同時套用粗體與斜體效果。',
+        syntax: '***又粗又斜的文字***',
+        preview: '<p><strong><em>又粗又斜的文字</em></strong></p>',
+        keywords: 'strong em 粗體 斜體'
+      },
+      {
+        id: 'strikethrough',
+        category: '基礎語法',
+        icon: 'fa-solid fa-strikethrough',
+        iconColor: 'text-rose-500 bg-rose-50 dark:bg-rose-950/60',
+        title: '刪除線 (Strikethrough)',
+        desc: '在文字前後各加兩個波浪號 ~~ (GFM 擴充語法)。',
+        syntax: '~~這段文字被刪除了~~',
+        preview: '<p><del class="text-slate-400">這段文字被刪除了</del></p>',
+        keywords: 'del strike 劃掉 波浪'
+      },
+      {
+        id: 'blockquote',
+        category: '基礎語法',
+        icon: 'fa-solid fa-quote-left',
+        iconColor: 'text-purple-500 bg-purple-50 dark:bg-purple-950/60',
+        title: '引用區塊 (Blockquote)',
+        desc: '在段落前加上大於符號 >，多個 > 可建立巢狀引用。',
+        syntax: '> 這是一段引言\n>> 這是巢狀引言',
+        preview: '<blockquote><p>這是一段引言</p><blockquote class="mt-1"><p>這是巢狀引言</p></blockquote></blockquote>',
+        keywords: 'quote cite 註解 引言'
+      },
+      {
+        id: 'hr',
+        category: '基礎語法',
+        icon: 'fa-solid fa-minus',
+        iconColor: 'text-slate-500 bg-slate-100 dark:bg-slate-800',
+        title: '水平分隔線 (Horizontal Rule)',
+        desc: '單獨一行使用三個以上的 -、* 或 _。',
+        syntax: '上方文字\n\n---\n\n下方文字',
+        preview: '<div class="text-sm"><p>上方文字</p><hr class="my-2 border-slate-300 dark:border-slate-600"><p>下方文字</p></div>',
+        keywords: 'line divider hr 分隔'
+      },
+      {
+        id: 'linebreak',
+        category: '基礎語法',
+        icon: 'fa-solid fa-arrow-turn-down',
+        iconColor: 'text-teal-500 bg-teal-50 dark:bg-teal-950/60',
+        title: '換行與段落 (Line Break)',
+        desc: '按兩次 Enter 分段落；或在行尾加兩個空格強制換行。',
+        syntax: '第一行  \n第二行（強制換行）\n\n新段落',
+        preview: '<p>第一行<br>第二行（強制換行）</p><p class="mt-2">新段落</p>',
+        keywords: 'br enter return 斷行'
+      },
+
+      // --- 清單與結構 ---
+      {
+        id: 'ul',
+        category: '清單與結構',
+        icon: 'fa-solid fa-list-ul',
+        iconColor: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '無序清單 (Unordered List)',
+        desc: '使用 -、* 或 + 加空格，縮排兩個空格可做子清單。',
+        syntax: '- 蘋果\n- 香蕉\n  - 台灣香蕉\n* 橘子',
+        preview: '<ul class="list-disc pl-5 text-sm space-y-0.5"><li>蘋果</li><li>香蕉<ul class="list-[circle] pl-5 mt-0.5"><li>台灣香蕉</li></ul></li><li>橘子</li></ul>',
+        keywords: 'bullet list item 項目符號'
+      },
+      {
+        id: 'ol',
+        category: '清單與結構',
+        icon: 'fa-solid fa-list-ol',
+        iconColor: 'text-green-500 bg-green-50 dark:bg-green-950/60',
+        title: '有序清單 (Ordered List)',
+        desc: '使用數字加上點與空格，例如 1. 項目。',
+        syntax: '1. 第一步\n2. 第二步\n3. 第三步',
+        preview: '<ol class="list-decimal pl-5 text-sm space-y-0.5"><li>第一步</li><li>第二步</li><li>第三步</li></ol>',
+        keywords: 'number list 編號清單'
+      },
+      {
+        id: 'tasklist',
+        category: '清單與結構',
+        icon: 'fa-solid fa-list-check',
+        iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60',
+        title: '任務清單 (Task List)',
+        desc: '使用 - [ ] 表示未完成，- [x] 表示已完成 (GFM)。',
+        syntax: '- [x] 完成草稿\n- [ ] 檢查錯別字\n- [ ] 正式發布',
+        preview: '<div class="space-y-1 text-sm"><label class="flex items-center gap-2"><input type="checkbox" checked disabled class="rounded text-indigo-600"> <span class="line-through text-slate-400">完成草稿</span></label><label class="flex items-center gap-2"><input type="checkbox" disabled class="rounded"> <span>檢查錯別字</span></label><label class="flex items-center gap-2"><input type="checkbox" disabled class="rounded"> <span>正式發布</span></label></div>',
+        keywords: 'todo checkbox check 待辦 核取方塊'
+      },
+      {
+        id: 'table',
+        category: '清單與結構',
+        icon: 'fa-solid fa-table',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '表格 (Table)',
+        desc: '用 | 分隔欄位，並用 :--- 左對齊、:---: 置中、---: 右對齊。',
+        syntax: '| 名稱 | 數量 | 價格 |\n| :--- | :---: | ---: |\n| 咖啡 | 2 | 120 |\n| 蛋糕 | 1 | 95 |',
+        preview: '<table><thead><tr><th style="text-align:left">名稱</th><th style="text-align:center">數量</th><th style="text-align:right">價格</th></tr></thead><tbody><tr><td style="text-align:left">咖啡</td><td style="text-align:center">2</td><td style="text-align:right">120</td></tr><tr><td style="text-align:left">蛋糕</td><td style="text-align:center">1</td><td style="text-align:right">95</td></tr></tbody></table>',
+        keywords: 'grid table column row 對齊 欄位'
+      },
+
+      // --- 連結與多媒體 ---
+      {
+        id: 'link',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-link',
+        iconColor: 'text-blue-600 bg-blue-50 dark:bg-blue-950/60',
+        title: '超連結 (Link)',
+        desc: '格式為 [顯示文字](網址 "可選提示文字")。',
+        syntax: '[前往 Google](https://google.com "搜尋引擎")',
+        preview: '<a href="https://google.com" target="_blank" title="搜尋引擎" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">前往 Google <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-0.5"></i></a>',
+        keywords: 'url href a 超連結 網址'
+      },
+      {
+        id: 'image',
+        category: '連結與多媒體',
+        icon: 'fa-regular fa-image',
+        iconColor: 'text-pink-500 bg-pink-50 dark:bg-pink-950/60',
+        title: '圖片 (Image)',
+        desc: '與連結類似，但前面多一個驚嘆號 !，格式為 ![替代文字](圖片網址)。',
+        syntax: '![範例圖片](https://placehold.co/320x120/6366f1/ffffff?text=Markdown)',
+        preview: '<img src="https://placehold.co/320x120/6366f1/ffffff?text=Markdown" alt="範例圖片" class="rounded-lg w-full max-w-[260px] h-auto shadow-sm border border-slate-200 dark:border-slate-700">',
+        keywords: 'img picture photo 圖片 照片'
+      },
+      {
+        id: 'autolink',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-at',
+        iconColor: 'text-violet-500 bg-violet-50 dark:bg-violet-950/60',
+        title: '自動連結 (Autolink)',
+        desc: '使用角括號 < > 包住網址或 Email，即可直接變成可點擊連結。',
+        syntax: '<https://example.com>\n<hello@example.com>',
+        preview: '<div class="text-sm space-y-0.5"><a href="#" class="text-indigo-600 dark:text-indigo-400 hover:underline block">https://example.com</a><a href="#" class="text-indigo-600 dark:text-indigo-400 hover:underline block">hello@example.com</a></div>',
+        keywords: 'email mail url 自動'
+      },
+
+      // --- 程式碼 ---
+      {
+        id: 'inline-code',
+        category: '程式碼',
+        icon: 'fa-solid fa-terminal',
+        iconColor: 'text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+        title: '行內程式碼 (Inline Code)',
+        desc: '用一對反引號 ` 包住簡短的程式碼或指令。',
+        syntax: '請執行 `npm install` 安裝套件。',
+        preview: '<p class="text-sm">請執行 <code>npm install</code> 安裝套件。</p>',
+        keywords: 'code inline backtick 反引號 指令'
+      },
+      {
+        id: 'code-block',
+        category: '程式碼',
+        icon: 'fa-solid fa-code',
+        iconColor: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '程式碼區塊 (Code Block)',
+        desc: '用三個反引號 ``` 包住多行程式碼，並可標註程式語言以啟用語法高亮。',
+        syntax: '```javascript\nfunction hello() {\n  console.log("Hi!");\n}\n```',
+        preview: '<pre><code><span class="text-purple-400">function</span> <span class="text-blue-300">hello</span>() {\n  console.<span class="text-amber-300">log</span>(<span class="text-emerald-300">"Hi!"</span>);\n}</code></pre>',
+        keywords: 'pre syntax highlight 程式碼 區塊'
+      },
+
+      // --- 進階與擴充 ---
+      {
+        id: 'escape',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-slash',
+        iconColor: 'text-orange-500 bg-orange-50 dark:bg-orange-950/60',
+        title: '跳脫字元 (Escaping)',
+        desc: '在 Markdown 特殊符號前加上反斜線 \\，讓符號照原樣顯示。',
+        syntax: '\\*這不會變成斜體\\*\n\\# 這不會變成標題',
+        preview: '<p class="text-sm">*這不會變成斜體*<br># 這不會變成標題</p>',
+        keywords: 'backslash escape 反斜線 跳脫'
+      },
+      {
+        id: 'footnote',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-superscript',
+        iconColor: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-950/60',
+        title: '註腳 (Footnote)',
+        desc: '在文字旁標記 [^1]，並在文件底部寫上對應說明 (GFM)。',
+        syntax: '這句話有註腳[^1]。\n\n[^1]: 這是註腳的詳細說明。',
+        preview: '<p class="text-sm">這句話有註腳<sup class="text-indigo-600 font-bold ml-0.5">[1]</sup>。</p><div class="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500">1. 這是註腳的詳細說明。</div>',
+        keywords: 'note ref 附註 註釋'
+      },
+      {
+        id: 'callout',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-circle-info',
+        iconColor: 'text-sky-600 bg-sky-50 dark:bg-sky-950/60',
+        title: '提示區塊 (Alerts / Callouts)',
+        desc: 'GitHub 擴充語法，支援 NOTE、TIP、WARNING 等醒目提示框。',
+        syntax: '> [!NOTE]\n> 這是一則重要提醒！',
+        preview: '<div class="border-l-4 border-sky-500 bg-sky-50 dark:bg-sky-950/40 p-2.5 rounded-r-lg text-sm"><div class="font-semibold text-sky-700 dark:text-sky-400 flex items-center gap-1.5 mb-0.5"><i class="fa-solid fa-circle-info"></i> Note</div><p class="text-slate-600 dark:text-slate-300">這是一則重要提醒！</p></div>',
+        keywords: 'alert tip warning github 警告 提醒'
+      },
+      {
+        id: 'details',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-caret-down',
+        iconColor: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '折疊區塊 (Details / Summary)',
+        desc: '直接嵌入 HTML 標籤即可做出可展開收合的內容區塊。',
+        syntax: '<details>\n  <summary>點此展開</summary>\n  隱藏的詳細內容\n</details>',
+        preview: '<details class="text-sm bg-slate-100 dark:bg-slate-800 p-2 rounded-lg cursor-pointer"><summary class="font-medium select-none">點此展開</summary><p class="mt-1.5 text-slate-600 dark:text-slate-300 pl-2">隱藏的詳細內容</p></details>',
+        keywords: 'collapse toggle accordion 展開 收合 html'
+      },
+      {
+        id: 'math',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-square-root-variable',
+        iconColor: 'text-rose-600 bg-rose-50 dark:bg-rose-950/60',
+        title: '數學公式 (LaTeX Math)',
+        desc: '使用 $ 包住行內公式，或用 $$ 包住獨立區塊公式 (支援 LaTeX 的編輯器)。',
+        syntax: '愛因斯坦質能方程：$E = mc^2$',
+        preview: '<p class="text-sm">愛因斯坦質能方程：<span class="font-serif italic text-base px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded">E = mc<sup>2</sup></span></p>',
+        keywords: 'latex formula math 數學 方程式'
+      },
+      {
+        id: 'sub-sup',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-subscript',
+        iconColor: 'text-teal-600 bg-teal-50 dark:bg-teal-950/60',
+        title: '上下標 (Sub & Superscript)',
+        desc: '使用 HTML 的 <sub> (下標) 與 <sup> (上標) 標籤實現。',
+        syntax: '水的化學式：H<sub>2</sub>O\n平方公尺：m<sup>2</sup>',
+        preview: '<p class="text-sm">水的化學式：H<sub>2</sub>O<br>平方公尺：m<sup>2</sup></p>',
+        keywords: 'sup sub html 化學 上標 下標'
+      },
+      {
+        id: 'emoji',
+        category: '進階與擴充',
+        icon: 'fa-regular fa-face-smile',
+        iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60',
+        title: '表情符號 (Emoji)',
+        desc: '可直接貼上 Emoji，或在 GitHub 等平台使用 :名稱: 代碼。',
+        syntax: '太棒了！ :rocket: :tada:',
+        preview: '<p class="text-sm">太棒了！ 🚀 🎉</p>',
+        keywords: 'smile emoticon 表情 圖示'
+      },
+      {
+        id: 'highlight',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-highlighter',
+        iconColor: 'text-yellow-500 bg-yellow-50 dark:bg-yellow-950/60',
+        title: '螢光標記 (Highlight)',
+        desc: '使用兩個等號 == 包住文字（支援 Obsidian、HackMD、Typora 等）。',
+        syntax: '這段文字非常重要：==請記得儲存==',
+        preview: '<p class="text-sm">這段文字非常重要：<mark class="bg-yellow-200 dark:bg-yellow-500/40 dark:text-yellow-100 px-1 rounded">請記得儲存</mark></p>',
+        keywords: 'mark yellow highlight 螢光筆 重點 標記'
+      },
+      {
+        id: 'ref-link',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-bookmark',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '參考式連結 (Reference Link)',
+        desc: '將網址統一放在文件底部管理，讓內文更乾淨易讀。',
+        syntax: '請參考[官方文件][doc]。\n\n[doc]: https://markdown.tw',
+        preview: '<p class="text-sm">請參考<a href="https://markdown.tw" target="_blank" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">官方文件</a>。</p>',
+        keywords: 'reference link 參考 連結 管理'
+      },
+      {
+        id: 'anchor-link',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-anchor',
+        iconColor: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-950/60',
+        title: '標題錨點連結 (Heading ID)',
+        desc: '使用 # 加上標題名稱，快速跳轉到同一頁的特定章節（常用於製作目錄）。',
+        syntax: '[跳到安裝說明](#安裝說明)\n\n## 安裝說明',
+        preview: '<p class="text-sm"><a href="#" class="text-indigo-600 dark:text-indigo-400 hover:underline"><i class="fa-solid fa-hashtag text-xs mr-0.5"></i>跳到安裝說明</a></p>',
+        keywords: 'anchor toc id 目錄 跳轉 錨點'
+      },
+      {
+        id: 'mermaid',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-diagram-project',
+        iconColor: 'text-teal-500 bg-teal-50 dark:bg-teal-950/60',
+        title: 'Mermaid 流程圖 (Diagram)',
+        desc: '在 GitHub、HackMD、Notion 中使用 mermaid 區塊直接繪製流程圖與時序圖。',
+        syntax: '```mermaid\ngraph LR\n  A[開始] --> B[結束]\n```',
+        preview: '<div class="flex items-center justify-center gap-2 py-2 text-xs font-medium"><span class="px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700">開始</span><i class="fa-solid fa-arrow-right text-slate-400"></i><span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700">結束</span></div>',
+        keywords: 'flowchart diagram mermaid graph 流程圖 圖表'
+      },
+      {
+        id: 'kbd',
+        category: '進階與擴充',
+        icon: 'fa-regular fa-keyboard',
+        iconColor: 'text-slate-600 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+        title: '鍵盤按鍵 (Keyboard Key)',
+        desc: '使用 HTML 的 <kbd> 標籤，讓快捷鍵看起來像真正的鍵盤按鍵。',
+        syntax: '按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 複製',
+        preview: '<p class="text-sm flex items-center gap-1.5 flex-wrap">按 <kbd class="px-2 py-0.5 text-xs font-mono font-semibold bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded shadow-sm">Ctrl</kbd> + <kbd class="px-2 py-0.5 text-xs font-mono font-semibold bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded shadow-sm">C</kbd> 複製</p>',
+        keywords: 'kbd key shortcut ctrl 按鍵 快捷鍵'
+      },
+      {
+        id: 'yaml',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-file-code',
+        iconColor: 'text-purple-600 bg-purple-50 dark:bg-purple-950/60',
+        title: 'YAML 前言資訊 (Front Matter)',
+        desc: '放在文章最開頭的三條短線 --- 之間，用來設定標題、日期、標籤等中繼資料。',
+        syntax: '---\ntitle: 我的筆記\ntags: [Markdown, 教學]\n---',
+        preview: '<div class="text-xs font-mono bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border-l-4 border-purple-500 text-slate-600 dark:text-slate-300"><div><span class="text-purple-600 dark:text-purple-400 font-semibold">title:</span> 我的筆記</div><div><span class="text-purple-600 dark:text-purple-400 font-semibold">tags:</span> [Markdown, 教學]</div></div>',
+        keywords: 'yaml frontmatter meta obsidian blog 標籤 中繼資料'
+      },
+      {
+        id: 'def-list',
+        category: '清單與結構',
+        icon: 'fa-solid fa-book',
+        iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60',
+        title: '定義清單 (Definition List)',
+        desc: '在術語下一行加上冒號與空格 : 來解釋名詞（部分編輯器支援）。',
+        syntax: 'Markdown\n: 一種輕量級標記式語言',
+        preview: '<dl class="text-sm"><dt class="font-bold text-slate-800 dark:text-slate-100">Markdown</dt><dd class="pl-4 text-slate-600 dark:text-slate-400 mt-0.5">一種輕量級標記式語言</dd></dl>',
+        keywords: 'definition dl dt dd 定義 解釋 名詞'
+      },
+      {
+        id: 'comment',
+        category: '程式碼',
+        icon: 'fa-regular fa-comment-dots',
+        iconColor: 'text-gray-500 bg-gray-100 dark:bg-gray-800',
+        title: 'HTML 註解 (Comment)',
+        desc: '這段文字只會在編輯模式中看到，渲染後的網頁或預覽畫面會完全隱藏。',
+        syntax: '<!-- 這是給自己看的筆記，不會顯示 -->',
+        preview: '<p class="text-xs text-slate-400 italic"><i class="fa-regular fa-eye-slash mr-1"></i>（此區塊在最終畫面中會完全隱藏）</p>',
+        keywords: 'comment hide note 註解 隱藏 備註'
+      },
+      {
+        id: 'math-block',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-infinity',
+        iconColor: 'text-rose-500 bg-rose-50 dark:bg-rose-950/60',
+        title: '數學公式區塊 (Math Block)',
+        desc: '用兩對 $$ 包住公式，會獨立置中顯示成大型方程式。',
+        syntax: '$$\n\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}\n$$',
+        preview: '<div class="text-center font-serif italic text-base py-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg">∑<sub>i=1</sub><sup>n</sup> i = <span class="inline-flex flex-col items-center leading-none align-middle text-xs"><span class="border-b border-current px-1 pb-0.5">n(n+1)</span><span class="pt-0.5">2</span></span></div>',
+        keywords: 'latex block equation sum 數學 方程式 置中'
+      },
+      {
+        id: 'abbr',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-comment-medical',
+        iconColor: 'text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '縮寫提示 (Abbreviation)',
+        desc: '使用 HTML <abbr> 標籤，滑鼠移到文字上時會顯示完整解釋。',
+        syntax: '<abbr title="HyperText Markup Language">HTML</abbr>',
+        preview: '<p class="text-sm">滑鼠移到這裡：<abbr title="HyperText Markup Language" class="underline decoration-dotted cursor-help font-medium text-indigo-600 dark:text-indigo-400">HTML</abbr></p>',
+        keywords: 'abbr tooltip title 縮寫 提示'
+      },
+      {
+        id: 'underline',
+        category: '基礎語法',
+        icon: 'fa-solid fa-underline',
+        iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60',
+        title: '底線 (Underline)',
+        desc: '標準 Markdown 沒有底線語法，通常使用 HTML 的 <u> 或 <ins> 標籤實現。',
+        syntax: '這是 <u>底線文字</u>\n這是 <ins>新增底線</ins>',
+        preview: '<p class="text-sm">這是 <u class="decoration-indigo-500 decoration-2">底線文字</u><br>這是 <ins class="decoration-emerald-500">新增底線</ins></p>',
+        keywords: 'underline u ins 底線'
+      },
+      {
+        id: 'text-color',
+        category: '基礎語法',
+        icon: 'fa-solid fa-palette',
+        iconColor: 'text-pink-500 bg-pink-50 dark:bg-pink-950/60',
+        title: '文字顏色 (Text Color)',
+        desc: '使用 HTML 的 <span> 標籤搭配 style 屬性自訂文字顏色。',
+        syntax: '<span style="color: #ef4444;">紅色重點文字</span>\n<span style="color: #10b981;">綠色成功文字</span>',
+        preview: '<p class="text-sm font-medium"><span style="color: #ef4444;">紅色重點文字</span><br><span style="color: #10b981;">綠色成功文字</span></p>',
+        keywords: 'color span style 顏色 紅色 綠色'
+      },
+      {
+        id: 'text-align',
+        category: '基礎語法',
+        icon: 'fa-solid fa-align-center',
+        iconColor: 'text-slate-600 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+        title: '文字對齊 (Text Align)',
+        desc: '使用 HTML 的 <p align="..."> 或 <div> 讓文字置中或靠右對齊。',
+        syntax: '<p align="center">置中文字</p>\n<p align="right">靠右文字</p>',
+        preview: '<div class="text-sm space-y-1 bg-slate-100 dark:bg-slate-800 p-2 rounded-lg"><p class="text-center font-medium">置中文字</p><p class="text-right text-slate-500">靠右文字</p></div>',
+        keywords: 'center right left align 置中 靠右 對齊'
+      },
+      {
+        id: 'setext-heading',
+        category: '基礎語法',
+        icon: 'fa-solid fa-t',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '底線式標題 (Setext Heading)',
+        desc: '除了 # 號外，也可以在文字下方加上 === (H1) 或 --- (H2)。',
+        syntax: '一級標題\n========\n\n二級標題\n--------',
+        preview: '<div><h1 class="text-lg font-bold border-b border-slate-200 dark:border-slate-700 pb-0.5 mb-1">一級標題</h1><h2 class="text-base font-semibold">二級標題</h2></div>',
+        keywords: 'heading setext h1 h2 標題 底線'
+      },
+      {
+        id: 'diff-code',
+        category: '程式碼',
+        icon: 'fa-solid fa-code-compare',
+        iconColor: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '差異比對 (Diff Block)',
+        desc: '語言標記為 diff，用 + 代表新增（綠）、- 代表刪除（紅）。',
+        syntax: '```diff\n- 舊的程式碼\n+ 新的程式碼\n```',
+        preview: '<pre class="text-xs font-mono leading-relaxed"><code><span class="block bg-rose-500/20 text-rose-300 px-1 -mx-1">- 舊的程式碼</span><span class="block bg-emerald-500/20 text-emerald-300 px-1 -mx-1">+ 新的程式碼</span></code></pre>',
+        keywords: 'diff git compare add remove 差異 比對'
+      },
+      {
+        id: 'shell-code',
+        category: '程式碼',
+        icon: 'fa-solid fa-terminal',
+        iconColor: 'text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+        title: '終端機指令 (Bash / Shell)',
+        desc: '標註為 bash 或 sh，常用於撰寫安裝與部署指令。',
+        syntax: '```bash\ngit clone https://github.com/user/repo.git\ncd repo && npm run dev\n```',
+        preview: '<pre class="text-xs font-mono"><code><span class="text-emerald-400">git</span> clone https://github.com/user/repo.git\n<span class="text-emerald-400">cd</span> repo && <span class="text-amber-300">npm</span> run dev</code></pre>',
+        keywords: 'bash shell cli terminal 指令 終端機'
+      },
+      {
+        id: 'image-size',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-up-right-and-down-left-from-center',
+        iconColor: 'text-pink-600 bg-pink-50 dark:bg-pink-950/60',
+        title: '調整圖片大小 (Image Size)',
+        desc: '使用 HTML <img> 標籤，精準控制圖片的寬度 (width) 與高度。',
+        syntax: '<img src="https://placehold.co/300x100/8b5cf6/fff?text=Logo" width="140" alt="Logo">',
+        preview: '<img src="https://placehold.co/300x100/8b5cf6/fff?text=Logo" width="140" alt="Logo" class="rounded-lg shadow-sm">',
+        keywords: 'img width height resize 圖片 寬度 大小'
+      },
+      {
+        id: 'image-link',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-photo-film',
+        iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60',
+        title: '圖片超連結 (Clickable Image)',
+        desc: '將圖片語法放進連結語法的中括號內，點擊圖片就能跳轉網址。',
+        syntax: '[![點擊前往](https://placehold.co/240x80/0ea5e9/fff?text=Click+Me)](https://example.com)',
+        preview: '<a href="https://example.com" target="_blank" class="inline-block hover:opacity-90 transition-opacity"><img src="https://placehold.co/240x80/0ea5e9/fff?text=Click+Me" alt="點擊前往" class="rounded-lg shadow-sm border border-slate-200 dark:border-slate-700"></a>',
+        keywords: 'image link badge click 圖片 連結 徽章'
+      },
+      {
+        id: 'shields-badge',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-shield-halved',
+        iconColor: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '專案徽章 (Shields.io Badge)',
+        desc: 'GitHub README 常見的狀態徽章，用來顯示版本、授權或建置狀態。',
+        syntax: '![Version](https://img.shields.io/badge/version-2.0.0-blue)',
+        preview: '<div class="flex items-center gap-2"><span class="inline-flex rounded overflow-hidden text-[11px] font-semibold shadow-sm"><span class="bg-slate-700 text-white px-2 py-0.5">version</span><span class="bg-blue-600 text-white px-2 py-0.5">2.0.0</span></span><span class="inline-flex rounded overflow-hidden text-[11px] font-semibold shadow-sm"><span class="bg-slate-700 text-white px-2 py-0.5">license</span><span class="bg-emerald-600 text-white px-2 py-0.5">MIT</span></span></div>',
+        keywords: 'badge shields github readme 徽章 標籤'
+      },
+      {
+        id: 'wiki-link',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-network-wired',
+        iconColor: 'text-purple-500 bg-purple-50 dark:bg-purple-950/60',
+        title: '雙向連結 (WikiLink)',
+        desc: 'Obsidian、Notion、Roam 常用語法，用兩對中括號 [[ ]] 連結其他筆記。',
+        syntax: '請參考 [[學習筆記]] 或 [[2026目標|年度計畫]]',
+        preview: '<p class="text-sm">請參考 <span class="text-purple-600 dark:text-purple-400 font-medium underline decoration-purple-300 cursor-pointer">學習筆記</span> 或 <span class="text-purple-600 dark:text-purple-400 font-medium underline decoration-purple-300 cursor-pointer">年度計畫</span></p>',
+        keywords: 'wiki obsidian backlink 雙向連結 筆記'
+      },
+      {
+        id: 'tag-syntax',
+        category: '清單與結構',
+        icon: 'fa-solid fa-hashtag',
+        iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60',
+        title: '分類標籤 (Tags)',
+        desc: '在 Obsidian、HackMD 等工具中，用 # 緊接文字（無空格）建立標籤。',
+        syntax: '#前端開發 #Markdown/教學',
+        preview: '<div class="flex flex-wrap gap-1.5 text-xs"><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 font-medium">#前端開發</span><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300 font-medium">#Markdown/教學</span></div>',
+        keywords: 'tag hashtag obsidian 標籤 分類'
+      },
+      {
+        id: 'alert-warning',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-triangle-exclamation',
+        iconColor: 'text-amber-600 bg-amber-50 dark:bg-amber-950/60',
+        title: '警告與危險提示 (Warning / Caution)',
+        desc: 'GitHub 提示框進階類型，包含 TIP、IMPORTANT、WARNING、CAUTION。',
+        syntax: '> [!WARNING]\n> 此操作無法復原，請謹慎執行！',
+        preview: '<div class="border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-r-lg text-sm"><div class="font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1.5 mb-0.5"><i class="fa-solid fa-triangle-exclamation"></i> Warning</div><p class="text-slate-600 dark:text-slate-300">此操作無法復原，請謹慎執行！</p></div>',
+        keywords: 'warning caution tip important github 警告 危險'
+      },
+      {
+        id: 'alert-tip',
+        category: '進階與擴充',
+        icon: 'fa-regular fa-lightbulb',
+        iconColor: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '小撇步提示 (Tip Alert)',
+        desc: 'GitHub 提示框的一種，適合用來補充操作技巧與最佳實踐。',
+        syntax: '> [!TIP]\n> 使用快捷鍵 Ctrl+K 可以快速搜尋！',
+        preview: '<div class="border-l-4 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-r-lg text-sm"><div class="font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5 mb-0.5"><i class="fa-regular fa-lightbulb"></i> Tip</div><p class="text-slate-600 dark:text-slate-300">使用快捷鍵 Ctrl+K 可以快速搜尋！</p></div>',
+        keywords: 'tip hint advice github 提示 小撇步'
+      },
+      {
+        id: 'mermaid-pie',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-chart-pie',
+        iconColor: 'text-violet-500 bg-violet-50 dark:bg-violet-950/60',
+        title: 'Mermaid 圓餅圖 (Pie Chart)',
+        desc: '用簡單的文字比例就能自動畫出圓餅圖。',
+        syntax: '```mermaid\npie title 時間分配\n  "寫程式" : 60\n  "開會" : 25\n  "休息" : 15\n```',
+        preview: '<div class="flex items-center justify-center gap-4 py-1 text-xs"><div class="w-12 h-12 rounded-full border-4 border-white dark:border-slate-800 shadow-sm" style="background: conic-gradient(#6366f1 0% 60%, #f59e0b 60% 85%, #10b981 85% 100%);"></div><div class="space-y-0.5"><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>寫程式 60%</div><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>開會 25%</div><div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>休息 15%</div></div></div>',
+        keywords: 'mermaid pie chart 圖表 圓餅圖'
+      },
+      {
+        id: 'mermaid-seq',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-arrows-left-right-to-line',
+        iconColor: 'text-sky-500 bg-sky-50 dark:bg-sky-950/60',
+        title: 'Mermaid 時序圖 (Sequence)',
+        desc: '非常適合繪製前後端 API 請求與系統互動流程。',
+        syntax: '```mermaid\nsequenceDiagram\n  用戶->>伺服器: 登入請求\n  伺服器-->>用戶: 回傳 Token\n```',
+        preview: '<div class="flex items-center justify-between text-[11px] bg-slate-100 dark:bg-slate-800 p-2 rounded-lg font-medium"><div class="text-center"><div class="px-2 py-1 bg-white dark:bg-slate-700 rounded shadow-sm">用戶</div></div><div class="flex-1 mx-2 space-y-1.5"><div class="flex items-center text-indigo-600 dark:text-indigo-400"><span class="border-t border-current flex-1"></span><span class="px-1">登入</span><i class="fa-solid fa-caret-right"></i></div><div class="flex items-center text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-caret-left"></i><span class="px-1">Token</span><span class="border-t border-dashed border-current flex-1"></span></div></div><div class="text-center"><div class="px-2 py-1 bg-white dark:bg-slate-700 rounded shadow-sm">伺服器</div></div></div>',
+        keywords: 'mermaid sequence api 時序圖 流程'
+      },
+      {
+        id: 'toc',
+        category: '清單與結構',
+        icon: 'fa-solid fa-sitemap',
+        iconColor: 'text-teal-600 bg-teal-50 dark:bg-teal-950/60',
+        title: '自動目錄 (Table of Contents)',
+        desc: '在 HackMD、Typora、GitLab 等編輯器輸入 [TOC]，即可自動生成文章目錄。',
+        syntax: '[TOC]\n\n# 第一章\n## 1.1 小節',
+        preview: '<div class="text-xs bg-slate-100 dark:bg-slate-800 p-2 rounded-lg space-y-0.5"><div class="font-bold text-slate-500 uppercase text-[10px] mb-1">目錄</div><div class="text-indigo-600 dark:text-indigo-400">• 第一章</div><div class="pl-3 text-indigo-500 dark:text-indigo-300">◦ 1.1 小節</div></div>',
+        keywords: 'toc table of contents 目錄 大綱'
+      },
+      {
+        id: 'small-text',
+        category: '基礎語法',
+        icon: 'fa-solid fa-text-height',
+        iconColor: 'text-slate-500 bg-slate-100 dark:bg-slate-800',
+        title: '小字備註 (Small Text)',
+        desc: '使用 HTML 的 <small> 標籤，適合寫版權聲明、圖片來源或補充說明。',
+        syntax: '主要內容\n<small>※ 以上數據僅供參考</small>',
+        preview: '<p class="text-sm">主要內容<br><small class="text-slate-400">※ 以上數據僅供參考</small></p>',
+        keywords: 'small note caption 小字 備註 說明'
+      },
+      {
+        id: 'nbsp-space',
+        category: '基礎語法',
+        icon: 'fa-solid fa-indent',
+        iconColor: 'text-cyan-600 bg-cyan-50 dark:bg-cyan-950/60',
+        title: '強制空格與縮排 (Spaces)',
+        desc: 'Markdown 會自動合併連續空格，可使用 &nbsp; 或全形空格來製作首行縮排。',
+        syntax: '&nbsp;&nbsp;&nbsp;&nbsp;這行開頭縮排了四個半形空格。',
+        preview: '<p class="text-sm">&nbsp;&nbsp;&nbsp;&nbsp;這行開頭縮排了四個半形空格。</p>',
+        keywords: 'space nbsp indent 空格 縮排 首行'
+      },
+      {
+        id: 'blockquote-cite',
+        category: '基礎語法',
+        icon: 'fa-solid fa-feather-pointed',
+        iconColor: 'text-purple-500 bg-purple-50 dark:bg-purple-950/60',
+        title: '引用出處 (Blockquote Cite)',
+        desc: '在引用區塊中搭配破折號與 <footer> 或 <cite> 標示作者出處。',
+        syntax: '> 保持飢餓，保持愚蠢。\n> — <cite>Steve Jobs</cite>',
+        preview: '<blockquote><p>保持飢餓，保持愚蠢。</p><p class="text-xs mt-1 not-italic">— <cite class="font-semibold">Steve Jobs</cite></p></blockquote>',
+        keywords: 'quote cite author 引用 作者 出處'
+      },
+      {
+        id: 'table-br',
+        category: '清單與結構',
+        icon: 'fa-solid fa-table-cells',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: '表格內換行 (Table Line Break)',
+        desc: 'Markdown 表格不能直接按 Enter 換行，必須在儲存格內插入 <br> 標籤。',
+        syntax: '| 項目 | 說明 |\n| --- | --- |\n| 餐點 | 主餐：牛排<br>附餐：沙拉 |',
+        preview: '<table><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>餐點</td><td>主餐：牛排<br>附餐：沙拉</td></tr></tbody></table>',
+        keywords: 'table br multiline 表格 換行'
+      },
+      {
+        id: 'table-merge',
+        category: '清單與結構',
+        icon: 'fa-solid fa-table-cells-large',
+        iconColor: 'text-blue-600 bg-blue-50 dark:bg-blue-950/60',
+        title: '表格合併儲存格 (Colspan / Rowspan)',
+        desc: '標準 Markdown 不支援合併欄位，遇到複雜表格可直接寫 HTML <table>。',
+        syntax: '<table>\n  <tr><th colspan="2">合併標題</th></tr>\n  <tr><td>左欄</td><td>右欄</td></tr>\n</table>',
+        preview: '<table><tr><th colspan="2" style="text-align:center">合併標題</th></tr><tr><td>左欄</td><td>右欄</td></tr></table>',
+        keywords: 'table merge colspan rowspan 合併 儲存格'
+      },
+      {
+        id: 'nested-task',
+        category: '清單與結構',
+        icon: 'fa-solid fa-bars-staggered',
+        iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60',
+        title: '多層任務清單 (Nested Tasks)',
+        desc: '在子項目縮排兩個空格並加上 - [ ]，適合規劃專案細項進度。',
+        syntax: '- [ ] 開發新網站\n  - [x] 設計版面\n  - [ ] 串接 API',
+        preview: '<div class="space-y-1 text-sm"><label class="flex items-center gap-2"><input type="checkbox" disabled class="rounded"> <span>開發新網站</span></label><div class="pl-6 space-y-1"><label class="flex items-center gap-2"><input type="checkbox" checked disabled class="rounded"> <span class="line-through text-slate-400">設計版面</span></label><label class="flex items-center gap-2"><input type="checkbox" disabled class="rounded"> <span>串接 API</span></label></div></div>',
+        keywords: 'task nested subtask todo 子任務 巢狀 待辦'
+      },
+      {
+        id: 'youtube-embed',
+        category: '連結與多媒體',
+        icon: 'fa-brands fa-youtube',
+        iconColor: 'text-rose-500 bg-rose-50 dark:bg-rose-950/60',
+        title: 'YouTube 影片連結縮圖',
+        desc: 'GitHub 不允許直接嵌入 iframe，常用「圖片超連結」搭配 YouTube 縮圖網址。',
+        syntax: '[![觀看影片](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://youtube.com/watch?v=VIDEO_ID)',
+        preview: '<div class="relative rounded-lg overflow-hidden bg-slate-900 aspect-video max-w-[220px] flex items-center justify-center border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-youtube text-rose-500 text-4xl"></i><span class="absolute bottom-1.5 right-2 text-[10px] text-white/80 bg-black/60 px-1.5 py-0.5 rounded">點擊播放</span></div>',
+        keywords: 'youtube video embed thumbnail 影片 縮圖'
+      },
+      {
+        id: 'github-mention',
+        category: '連結與多媒體',
+        icon: 'fa-brands fa-github',
+        iconColor: 'text-slate-800 bg-slate-100 dark:text-white dark:bg-slate-800',
+        title: 'GitHub 提及與 Issue 連結',
+        desc: '在 GitHub 中輸入 @帳號 會通知對方，輸入 #編號 會自動連結到對應的 Issue 或 PR。',
+        syntax: '感謝 @octocat 的協助！\n已修正問題 #42。',
+        preview: '<p class="text-sm">感謝 <span class="font-semibold text-indigo-600 dark:text-indigo-400">@octocat</span> 的協助！<br>已修正問題 <span class="font-semibold text-emerald-600 dark:text-emerald-400">#42</span>。</p>',
+        keywords: 'github mention issue pr 提及 標記'
+      },
+      {
+        id: 'audio-embed',
+        category: '連結與多媒體',
+        icon: 'fa-solid fa-volume-high',
+        iconColor: 'text-sky-500 bg-sky-50 dark:bg-sky-950/60',
+        title: '嵌入音訊播放器 (Audio)',
+        desc: '在支援 HTML 的 Markdown 編輯器中，使用 <audio controls> 放入聲音檔。',
+        syntax: '<audio controls src="music.mp3"></audio>',
+        preview: '<div class="bg-slate-100 dark:bg-slate-800 rounded-full px-3 py-1.5 flex items-center gap-2 text-xs text-slate-500 max-w-[220px]"><i class="fa-solid fa-play text-indigo-500"></i><div class="h-1 flex-1 bg-slate-300 dark:bg-slate-600 rounded-full"><div class="h-1 w-1/3 bg-indigo-500 rounded-full"></div></div><span>0:42</span></div>',
+        keywords: 'audio mp3 sound player 音訊 音樂 播放'
+      },
+      {
+        id: 'json-code',
+        category: '程式碼',
+        icon: 'fa-solid fa-code',
+        iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60',
+        title: 'JSON 資料區塊 (JSON Block)',
+        desc: '標註語言為 json，讓 API 回應或設定檔自動上色，更容易閱讀。',
+        syntax: '```json\n{\n  "name": "Gemini",\n  "active": true\n}\n```',
+        preview: '<pre class="text-xs font-mono"><code>{\n  <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"Gemini"</span>,\n  <span class="text-sky-300">"active"</span>: <span class="text-amber-300">true</span>\n}</code></pre>',
+        keywords: 'json api config data 資料 設定檔'
+      },
+      {
+        id: 'indented-code',
+        category: '程式碼',
+        icon: 'fa-solid fa-right-to-bracket',
+        iconColor: 'text-slate-600 bg-slate-100 dark:text-slate-300 dark:bg-slate-800',
+        title: '縮排式程式碼 (Indented Code)',
+        desc: '最原始的 Markdown 寫法：只要在每行開頭縮排 4 個空格或 1 個 Tab，就會變成程式碼區塊。',
+        syntax: '    const x = 10;\n    const y = 20;',
+        preview: '<pre class="text-xs font-mono"><code>const x = 10;\nconst y = 20;</code></pre>',
+        keywords: 'indent tab space code 縮排 程式碼'
+      },
+      {
+        id: 'alert-important',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-circle-exclamation',
+        iconColor: 'text-purple-600 bg-purple-50 dark:bg-purple-950/60',
+        title: '重要提示 (Important Alert)',
+        desc: 'GitHub 提示框類型之一，以醒目的紫色強調必讀的關鍵資訊。',
+        syntax: '> [!IMPORTANT]\n> 升級前請務必先備份資料庫！',
+        preview: '<div class="border-l-4 border-purple-500 bg-purple-50 dark:bg-purple-950/40 p-2.5 rounded-r-lg text-sm"><div class="font-semibold text-purple-700 dark:text-purple-400 flex items-center gap-1.5 mb-0.5"><i class="fa-solid fa-circle-exclamation"></i> Important</div><p class="text-slate-600 dark:text-slate-300">升級前請務必先備份資料庫！</p></div>',
+        keywords: 'important alert purple github 重要 提醒'
+      },
+      {
+        id: 'alert-caution',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-circle-xmark',
+        iconColor: 'text-rose-600 bg-rose-50 dark:bg-rose-950/60',
+        title: '危險警告 (Caution Alert)',
+        desc: 'GitHub 提示框最高等級警告，提醒使用者可能造成的破壞性後果。',
+        syntax: '> [!CAUTION]\n> 執行此指令將永久刪除所有檔案。',
+        preview: '<div class="border-l-4 border-rose-500 bg-rose-50 dark:bg-rose-950/40 p-2.5 rounded-r-lg text-sm"><div class="font-semibold text-rose-700 dark:text-rose-400 flex items-center gap-1.5 mb-0.5"><i class="fa-solid fa-circle-xmark"></i> Caution</div><p class="text-slate-600 dark:text-slate-300">執行此指令將永久刪除所有檔案。</p></div>',
+        keywords: 'caution danger red github 危險 刪除'
+      },
+      {
+        id: 'mermaid-gantt',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-chart-gantt',
+        iconColor: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60',
+        title: 'Mermaid 甘特圖 (Gantt Chart)',
+        desc: '適合在專案文件或 README 中規劃時程與開發進度。',
+        syntax: '```mermaid\ngantt\n  title 開發時程\n  設計 :a1, 2026-01-01, 7d\n  開發 :after a1, 14d\n```',
+        preview: '<div class="space-y-1.5 text-[11px] bg-slate-100 dark:bg-slate-800 p-2 rounded-lg"><div class="flex items-center gap-2"><span class="w-8 text-slate-500">設計</span><div class="h-3.5 w-1/3 bg-indigo-500 rounded-sm"></div></div><div class="flex items-center gap-2"><span class="w-8 text-slate-500">開發</span><div class="h-3.5 w-1/2 ml-[25%] bg-emerald-500 rounded-sm"></div></div></div>',
+        keywords: 'mermaid gantt schedule timeline 甘特圖 時程'
+      },
+      {
+        id: 'progress-bar',
+        category: '進階與擴充',
+        icon: 'fa-solid fa-bars-progress',
+        iconColor: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/60',
+        title: '進度條 (Progress Bar)',
+        desc: '使用 HTML 原生的 <progress> 標籤，在文件裡直接呈現完成百分比。',
+        syntax: '專案進度：<progress value="75" max="100"></progress> 75%',
+        preview: '<p class="text-sm flex items-center gap-2">專案進度：<progress value="75" max="100" class="w-28 h-2.5 accent-emerald-500"></progress> <span class="font-semibold text-xs">75%</span></p>',
+        keywords: 'progress bar percent html 進度條 百分比'
+      }
+    ];
+
+    const categories = ['全部', '基礎語法', '清單與結構', '連結與多媒體', '程式碼', '進階與擴充'];
+    let activeCategory = '全部';
+    let searchQuery = '';
+
+    // DOM 元素
+    const categoryFiltersEl = document.getElementById('categoryFilters');
+    const cardsGridEl = document.getElementById('cardsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resultCountEl = document.getElementById('resultCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const toastEl = document.getElementById('toast');
+    const themeToggle = document.getElementById('themeToggle');
+
+    // 初始化深色模式（依據系統偏好）
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // 渲染分類按鈕
+    function renderCategories() {
+      categoryFiltersEl.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+              isActive
+                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderCards();
+    }
+
+    // 轉義 HTML 以便安全顯示原始 Markdown 程式碼
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // 渲染語法卡片
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = markdownData.filter(item => {
+        const matchCat = activeCategory === '全部' || item.category === activeCategory;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.syntax.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      resultCountEl.textContent = filtered.length === markdownData.length
+        ? `顯示全部 ${filtered.length} 項語法`
+        : `找到 ${filtered.length} 項符合的語法`;
+
+      if (filtered.length === 0) {
+        cardsGridEl.classList.add('hidden');
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      cardsGridEl.classList.remove('hidden');
+      emptyStateEl.classList.add('hidden');
+
+      cardsGridEl.innerHTML = filtered.map(item => `
+        <article class="min-w-0 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden">
+          <!-- 卡片標頭 -->
+          <div class="p-4 sm:p-5 pb-3 flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.iconColor}">
+                <i class="${item.icon} text-lg"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-bold text-slate-900 dark:text-white leading-snug break-words">${item.title}</h2>
+                <span class="text-xs font-medium text-slate-400 dark:text-slate-500">${item.category}</span>
+              </div>
+            </div>
+            <button
+              onclick="copySyntax('${item.id}')"
+              title="複製語法"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-indigo-50 dark:bg-slate-700 dark:hover:bg-indigo-900/50 text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors flex items-center gap-1.5"
+            >
+              <i class="fa-regular fa-copy"></i>
+              <span>複製</span>
+            </button>
+          </div>
+
+          <!-- 說明文字 -->
+          <p class="px-4 sm:px-5 text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
+            ${escapeHtml(item.desc)}
+          </p>
+
+          <!-- 原始語法區 -->
+          <div class="px-4 sm:px-5 mb-3">
+            <div class="bg-slate-900 dark:bg-slate-950 rounded-xl p-3 overflow-x-auto">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5 font-semibold select-none">Markdown 語法</div>
+              <pre class="text-xs font-mono text-emerald-300 whitespace-pre leading-relaxed"><code>${escapeHtml(item.syntax)}</code></pre>
+            </div>
+          </div>
+
+          <!-- 渲染預覽區 -->
+          <div class="mt-auto px-4 sm:px-5 py-3.5 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-700/60">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-2 font-semibold select-none">顯示效果</div>
+            <div class="preview-content text-slate-800 dark:text-slate-200 overflow-x-auto">
+              ${item.preview}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 複製語法（使用相容 iFrame 的 execCommand）
+    function copySyntax(id) {
+      const item = markdownData.find(d => d.id === id);
+      if (!item) return;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = item.syntax;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製「${item.title}」語法`);
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 顯示 Toast 提示
+    let toastTimer;
+    function showToast(msg) {
+      document.getElementById('toastMessage').textContent = msg;
+      toastEl.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    // 搜尋事件監聽
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+      searchInputEl.focus();
+    });
+
+    function resetFilters() {
+      activeCategory = '全部';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategories();
+      renderCards();
+    }
+
+    // 初始渲染
+    renderCategories();
+    renderCards();
+  </script>
+</body>
+</html>
